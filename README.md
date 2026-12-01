@@ -1,145 +1,135 @@
-# Flask + MySQL Cloud Student Deployment Test
+CloudLab – Flask & MariaDB Web Application Deployment
+1. Project Overview
+CloudLab is a Python Flask-based web application deployed on an AWS EC2 instance using MariaDB as the database.
 
-This repository contains a complete, lightweight, and modern Flask web application integrated with a MySQL database. It is designed as a practical lab exercise for cloud computing students to test deploying web applications and database integrations on cloud instances (e.g., AWS EC2, Azure VMs, GCP Compute, Heroku/Render).
+The application provides user registration, login authentication, password management, user dashboard, and an administrator portal to monitor registered users.
 
----
+This project was developed as part of the Cloud Computing & DevOps Practical Assignment.
+2. Technologies Used
 
-## 📋 Features Included
+Technology               Purpose
 
-1. **User Registration**: Register new accounts with secure password hashing (`Werkzeug`).
-2. **User Login & Session Management**: Session-based login for users and admins.
-3. **User Dashboard**: Protected dashboard displaying user account metrics.
-4. **Password Reset**: Password update functionality by username/email.
-5. **Admin Portal**: Admin login and dashboard displaying total user counts and a registered user directory table.
-6. **Glassmorphism Dark Theme**: Fully responsive CSS styling with status badges and animations.
+AWS EC2                  Application hosting
 
----
+Python                   Backend programming
 
-## 🗄️ MySQL Database Setup & SQL Queries
+Flask                    Web framework
 
-Give the following SQL queries / commands to your students or execute `schema.sql`:
+MariaDB                  Relational database
 
-### 1. Create Database and Table manually in MySQL CLI:
+PyMySQL                  Database connectivity
 
-```sql
--- Step 1: Create the Database
-CREATE DATABASE IF NOT EXISTS `cloud_test_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+HTML, CSS, JavaScript    Frontend
 
-USE `cloud_test_db`;
+Werkzeug                 Password hashing
 
--- Step 2: Create Users Table
-CREATE TABLE IF NOT EXISTS `users` (
-    `id` INT AUTO_INCREMENT PRIMARY KEY,
-    `username` VARCHAR(50) NOT NULL UNIQUE,
-    `email` VARCHAR(100) NOT NULL UNIQUE,
-    `password_hash` VARCHAR(255) NOT NULL,
-    `role` ENUM('user', 'admin') DEFAULT 'user',
-    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+Python dotenv            Environment configuration
 
--- Step 3: Insert Default Seed Admin User (Password: admin123)
-INSERT INTO `users` (`username`, `email`, `password_hash`, `role`)
-VALUES (
-    'admin', 
-    'admin@cloudtest.com', 
-    'scrypt:32768:8:1$7nXZwQ3p6Yp7$24c883ed6df65ecf50a8b9eeb2db8fa0b555d4ee7e3fa4923e5904d9c791dd15e3474327299a9cfb0114ae39f7a77d54238eeb5ca5d1e2e4efcf291bfecf074d', 
-    'admin'
-)
-ON DUPLICATE KEY UPDATE `username`=`username`;
-```
+Linux                    Server administration
 
-### Or Import the `schema.sql` file directly:
-```bash
-mysql -u root -p < schema.sql
-```
+3. AWS Deployment Architecture
 
----
+The Flask application and MariaDB database are deployed on a single AWS EC2 instance.
 
-## 🚀 Quickstart Instructions for Students
+              User Browser
+                   |
+                   |
+             AWS EC2 Instance
+                   |
+            Flask Application
+               Port 5000
+                   |
+                PyMySQL
+                   |
+             MariaDB Server
+              Port 3306
+                   |
+              cloud_test_db
+                   |
+                 users
 
-### 1. Clone & Navigate to Project Directory
-```bash
-git clone <repository_url>
-cd flask_with_mysql
-```
+Connection Flow: Browser → Flask Application → PyMySQL → MariaDB
 
-### 2. Create and Activate Virtual Environment
-```bash
-# Windows
-python -m venv venv
-venv\Scripts\activate
+Website Deployment Steps on AWS EC2
+1. Launch EC2 Instance: Launch an EC2 instance and connect through SSH.
+2. Configure Security Group: Allow inbound TCP traffic on port 5000.
+<img width="1123" height="289" alt="image" src="https://github.com/user-attachments/assets/2bec1c6f-cd12-479f-af3a-953bb0df60af" />
 
-# Linux / MacOS
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 3. Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Configure Environment Variables (`.env`)
-Copy `.env.example` to `.env` and fill in your MySQL credentials:
-```bash
-# Windows (PowerShell)
-Copy-Item .env.example .env
-
-# Linux / MacOS
-cp .env.example .env
-```
-
-Open `.env` and set your configuration:
-```env
+4. Clone Project: Clone the project repository from GitHub.
+5. Setup Python Environment: Create and activate a Python virtual environment.
+6. Install Dependencies: Install required packages using requirements.txt.
+7. Configure Environment: Create the .env file with database credentials and Flask secret key.
+8. Environment Configuration
+Application configuration is maintained using a .env file.
 MYSQL_HOST=localhost
 MYSQL_PORT=3306
 MYSQL_USER=root
-MYSQL_PASSWORD=your_mysql_password
+MYSQL_PASSWORD=your_database_password
 MYSQL_DB=cloud_test_db
 
-SECRET_KEY=super_secret_cloud_test_key
+SECRET_KEY=your_generated_secret_key
 PORT=5000
-```
+9. Install Gunicorn: Install Gunicorn to run the Flask application.
+10. Start Application: Run the Flask application using Gunicorn on 0.0.0.0:5000.
+11. Verify Deployment: Access the website using the EC2 Public IP.
+### 4 Website Deployment on AWS EC2
 
-### 5. Run the Application
+The Flask application is deployed on AWS EC2 using Gunicorn as the WSGI application server.
+
 ```bash
-python app.py
+# 1. Clone GitHub repository
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+# 2. Navigate to project directory
+cd flask_with_mysql
+
+# 3. Create virtual environment
+python3 -m venv myenv
+
+# 4. Activate virtual environment
+source myenv/bin/activate
+
+# 5. Install project dependencies
+pip install -r requirements.txt
+
+# 6. Install Gunicorn
+pip install gunicorn
+
+# 7. Create environment configuration file
+sudo nano .env
+
+# 8. Generate Flask secret key
+python -c "import secrets; print(secrets.token_hex(32))"
+
+# 9. Start Flask application using Gunicorn
+gunicorn --bind 0.0.0.0:5000 app:app
+
+# 10. Run Gunicorn in background
+nohup myenv/bin/gunicorn --bind 0.0.0.0:5000 app:app > app.log 2>&1 &
+
+# 11. Check application logs
+tail -f app.log
 ```
 
-Open your browser and visit: `http://localhost:5000` (or `http://<your-cloud-instance-ip>:5000`)
+Database Setup Steps (MariaDB)
+1. Install MariaDB: Install MariaDB Server on the AWS EC2 instance.
+2. Start Database Service: Start and enable the MariaDB service.
+3. Create Database: Create a database named cloud_test_db.
+4. Create Users Table: Create the users table with required columns, constraints, and roles.
+5. Create Admin Account: Insert the default administrator account with username admin and hashed password.
+6. Configure Database Credentials: Set MySQL host, port, username, password, and database name in the .env file.
+7. Install PyMySQL: Install PyMySQL to establish connectivity between Flask and MariaDB.
+8. Connect Flask with Database: Configure the application to connect to MariaDB using PyMySQL.
+9. Verify Database Records: Check user and admin records using SQL queries.
 
----
+<img width="1365" height="768" alt="image" src="https://github.com/user-attachments/assets/71cc067e-78bd-4e32-9f48-49b0af8127e8" />
 
-## 🔐 Default Admin Test Credentials
+User Interface Screenshots
+1) Admin Panel
+  The administrator dashboard displays user registration statistics and the registered user directory.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f3be9a01-cbbe-41c5-9000-c0ead6e9ff24" />
 
-- **Username**: `admin`
-- **Email**: `admin@cloudtest.com`
-- **Password**: `admin123`
-- **Admin Portal Link**: `http://localhost:5000/admin/login`
+3) User Panel
+   New users can create an account using their username, email, and password.
+<img width="1366" height="768" alt="Screenshot 2026-12-01 182300" src="https://github.com/user-attachments/assets/9c652901-10c4-45e4-b975-5ee353847c01" />
 
----
-
-## 📂 Project Structure
-
-```
-flask_with_mysql/
-├── app.py                  # Core Flask routes & PyMySQL logic
-├── config.py               # Environment configuration loader
-├── schema.sql              # Database setup & admin seed queries
-├── requirements.txt        # Python package dependencies
-├── .env.example            # Environment setup template
-├── .env                    # Local environment variables (DB host/user/pass)
-├── README.md               # Student deployment guide & instructions
-├── templates/
-│   ├── base.html           # Base layout with navigation & toast alerts
-│   ├── index.html          # Landing page with DB connection status
-│   ├── register.html       # Student registration page
-│   ├── login.html          # User login page
-│   ├── reset_password.html # Password reset page
-│   ├── dashboard.html      # User dashboard
-│   ├── admin_login.html    # Administrator login portal
-│   └── admin_dashboard.html# Admin panel showing total user counts & directory
-└── static/
-    └── css/
-        └── style.css       # Glassmorphism dark mode design system
-```
