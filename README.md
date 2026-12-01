@@ -1,31 +1,30 @@
 CloudLab – Flask & MariaDB Web Application Deployment
 1. Project Overview
 CloudLab is a Python Flask-based web application deployed on an AWS EC2 instance using MariaDB as the database.
-
 The application provides user registration, login authentication, password management, user dashboard, and an administrator portal to monitor registered users.
-
 This project was developed as part of the Cloud Computing & DevOps Practical Assignment.
+
 2. Technologies Used
 
-Technology               Purpose
+Technology                         Purpose
 
-AWS EC2                  Application hosting
+AWS EC2                            Application hosting
 
-Python                   Backend programming
+Python                             Backend programming
 
-Flask                    Web framework
+Flask                              Web framework
 
-MariaDB                  Relational database
+MariaDB                            Relational database
 
-PyMySQL                  Database connectivity
+PyMySQL                            Database connectivity
 
-HTML, CSS, JavaScript    Frontend
+HTML, CSS, JavaScript              Frontend
 
-Werkzeug                 Password hashing
+Werkzeug                           Password hashing
 
-Python dotenv            Environment configuration
+Python dotenv                      Environment configuration
 
-Linux                    Server administration
+Linux                              Server administration
 
 3. AWS Deployment Architecture
 
@@ -124,10 +123,13 @@ Database Setup Steps (MariaDB)
 
 <img width="1365" height="768" alt="image" src="https://github.com/user-attachments/assets/71cc067e-78bd-4e32-9f48-49b0af8127e8" />
 
+
 User Interface Screenshots
+
 1) Admin Panel
   The administrator dashboard displays user registration statistics and the registered user directory.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f3be9a01-cbbe-41c5-9000-c0ead6e9ff24" />
+
 
 3) User Panel
    New users can create an account using their username, email, and password.
