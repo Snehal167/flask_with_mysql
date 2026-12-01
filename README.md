@@ -89,8 +89,8 @@ nano .env
 # Generate Flask secret key
 python -c "import secrets; print(secrets.token_hex(32))"
 
-# Start Flask application using Gunicorn
-nohup myenv/bin/gunicorn --workers 2 --bind 0.0.0.0:5000 app:app > app.log 2>&1 &
+# starts the Flask application using Gunicorn on port 5000, listens on all network interfaces (0.0.0.0), and runs the application in the background using --daemon
+gunicorn --bind 0.0.0.0:5000 app:app --daemon
 
 # Check application logs
 tail -f app.log
