@@ -4,27 +4,19 @@ CloudLab is a Python Flask-based web application deployed on an AWS EC2 instance
 The application provides user registration, login authentication, password management, user dashboard, and an administrator portal to monitor registered users.
 This project was developed as part of the Cloud Computing & DevOps Practical Assignment.
 
-2. Technologies Used
+## 2. Technologies Used
 
-Technology                         Purpose
-
-AWS EC2                            Application hosting
-
-Python                             Backend programming
-
-Flask                              Web framework
-
-MariaDB                            Relational database
-
-PyMySQL                            Database connectivity
-
-HTML, CSS, JavaScript              Frontend
-
-Werkzeug                           Password hashing
-
-Python dotenv                      Environment configuration
-
-Linux                              Server administration
+| Technology | Purpose |
+|:---|:---|
+| AWS EC2 | Application Hosting |
+| Python | Backend Programming |
+| Flask | Web Framework |
+| MariaDB | Relational Database |
+| PyMySQL | Database Connectivity |
+| HTML, CSS, JavaScript | Frontend Development |
+| Werkzeug | Password Hashing |
+| Python-dotenv | Environment Configuration |
+| Linux | Server Administration |
 
 3. AWS Deployment Architecture
 
