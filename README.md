@@ -8,7 +8,7 @@ The application provides user registration, login authentication, password manag
 
 This project was developed as part of the Cloud Computing & DevOps Practical Assignment.
 
-## 🛠️ 2. Technologies Used
+## 🛠️ 2. Technologies Used 
 
 | Technology | Purpose |
 |:---|:---|
